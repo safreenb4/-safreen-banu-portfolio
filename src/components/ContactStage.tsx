@@ -8,12 +8,16 @@ import {
   Mail,
   Send,
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { NAV_ITEMS, PROFILE, type SectionId } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import { SplitText } from './SplitText';
 import { TiltCard } from './TiltCard';
 
-export function ContactStage() {
+interface ContactStageProps {
+  onNavigate?: (section: SectionId) => void;
+}
+
+export function ContactStage({ onNavigate }: ContactStageProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -27,57 +31,81 @@ export function ContactStage() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center px-5 sm:px-8 pt-24 pb-28 pointer-events-none">
+    <section className="relative min-h-[100dvh] flex flex-col justify-between px-5 sm:px-8 pt-24 pb-20 sm:pb-10">
       <div
-        className="max-w-3xl w-full mx-auto text-center space-y-10 pointer-events-auto"
+        className="max-w-[1100px] w-full mx-auto my-auto space-y-10"
         data-interactive-ui
       >
-        <div className="space-y-3">
-          <p className="text-xs font-mono text-blue-400">06 · Connect</p>
-          <SplitText
-            as="h2"
-            text="Let's Build Together"
-            trigger="mount"
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] justify-center"
-            charClassName="metallic-text"
-          />
-          <p className="text-xs font-mono text-slate-400">
-            {PROFILE.name} · {PROFILE.role} · {PROFILE.location}
-          </p>
-        </div>
-
-        {/* Centerpiece Magnetic Contact & Resume Actions */}
+        {/* Reference-Inspired Signature Electric Cobalt CTA Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18 }}
-          className="flex flex-wrap items-center justify-center gap-4"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="relative"
         >
-          <MagneticButton strength={0.28}>
-            <a
-              href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
-                'Backend Engineer Opportunity — Safreen Banu S',
-              )}`}
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium text-white bg-[#2563EB] hover:bg-[#3B82F6] shadow-[0_14px_40px_-10px_rgba(37,99,235,0.85)] rounded-xl transition-all duration-200 whitespace-nowrap"
-            >
-              <Send className="w-4 h-4" aria-hidden="true" />
-              <span>Contact Me</span>
-            </a>
-          </MagneticButton>
+          <div
+            aria-hidden="true"
+            className="hidden sm:block dot-matrix-pattern absolute -top-5 -left-5 w-24 h-24 opacity-60 pointer-events-none"
+          />
 
-          <MagneticButton strength={0.24}>
-            <a
-              href={PROFILE.resumePath}
-              download={PROFILE.resumeFileName}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-slate-100 bg-[#0A0E18]/94 border border-slate-700/80 hover:border-blue-400/60 rounded-xl transition-colors whitespace-nowrap"
-            >
-              <Download className="w-4 h-4 text-blue-400" aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
-          </MagneticButton>
+          <TiltCard
+            maxTilt={2.5}
+            className="relative cobalt-banner rounded-2xl px-7 py-9 sm:px-12 sm:py-12 overflow-hidden"
+          >
+            {/* Subtle Architectural Light Beam */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 right-8 w-72 h-72 rounded-full bg-white/15 blur-3xl"
+            />
+
+            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+              <div className="space-y-2.5 max-w-xl">
+                <p className="text-xs font-mono tracking-wide text-blue-100/90">
+                  07 · Contact Me
+                </p>
+                <SplitText
+                  as="h2"
+                  text="Let's Build Together"
+                  trigger="mount"
+                  className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.08] text-white"
+                  charClassName="text-white"
+                />
+                <p className="text-sm sm:text-[15px] text-blue-100/90 leading-relaxed">
+                  Open to international Backend Engineer and Applied AI roles —
+                  ready to contribute clean Python, FastAPI, and database
+                  engineering.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                <MagneticButton strength={0.26}>
+                  <a
+                    href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
+                      'Backend Engineer Opportunity — Safreen Banu S',
+                    )}`}
+                    className="group inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#1D4ED8] bg-white hover:bg-blue-50 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] rounded-xl transition-colors whitespace-nowrap"
+                  >
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span>Contact Me</span>
+                  </a>
+                </MagneticButton>
+
+                <MagneticButton strength={0.22}>
+                  <a
+                    href={PROFILE.resumePath}
+                    download={PROFILE.resumeFileName}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-white bg-white/12 hover:bg-white/20 border border-white/25 rounded-xl transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <span>Resume</span>
+                  </a>
+                </MagneticButton>
+              </div>
+            </div>
+          </TiltCard>
         </motion.div>
 
-        {/* Three Interactive 3D Channel Pedestals */}
+        {/* Preserved Three Interactive 3D Channel Pedestals */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           <TiltCard
             maxTilt={5}
@@ -95,7 +123,10 @@ export function ContactStage() {
               >
                 {copied ? (
                   <>
-                    <Check className="w-3 h-3 text-blue-400" aria-hidden="true" />
+                    <Check
+                      className="w-3 h-3 text-blue-400"
+                      aria-hidden="true"
+                    />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -173,6 +204,37 @@ export function ContactStage() {
             </TiltCard>
           </a>
         </div>
+
+        {/* Reference-Inspired Quiet Minimal Dark Footer */}
+        <footer className="pt-8 border-t border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs text-slate-500">
+          <div className="space-y-1">
+            <p className="font-display text-sm font-semibold text-slate-200">
+              {PROFILE.name}
+            </p>
+            <p>
+              {PROFILE.role} · {PROFILE.location}
+            </p>
+          </div>
+
+          {onNavigate && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {NAV_ITEMS.filter((item) => item.id !== 'contact').map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className="text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <p className="font-mono text-[11px] text-slate-500 tabular-nums">
+            © {new Date().getFullYear()} {PROFILE.name}
+          </p>
+        </footer>
       </div>
     </section>
   );

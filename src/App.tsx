@@ -9,8 +9,8 @@ import { HomeStage } from './components/HomeStage';
 import { AboutStage } from './components/AboutStage';
 import { SkillsUniverseStage } from './components/SkillsUniverseStage';
 import { ExperienceTimelineStage } from './components/ExperienceTimelineStage';
-import { EducationStage } from './components/EducationStage';
 import { ProjectsGalleryStage } from './components/ProjectsGalleryStage';
+import { CertificatesStage } from './components/CertificatesStage';
 import { ContactStage } from './components/ContactStage';
 
 const SECTION_ORDER: SectionId[] = NAV_ITEMS.map((n) => n.id);
@@ -144,9 +144,11 @@ export default function App() {
                 onJumpToSkillPanel={handleJumpToSkillPanel}
               />
             )}
-            {activeSection === 'education' && <EducationStage />}
             {activeSection === 'projects' && <ProjectsGalleryStage />}
-            {activeSection === 'contact' && <ContactStage />}
+            {activeSection === 'certificates' && <CertificatesStage />}
+            {activeSection === 'contact' && (
+              <ContactStage onNavigate={handleNavigate} />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>

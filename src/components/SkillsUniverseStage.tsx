@@ -44,11 +44,16 @@ export function SkillsUniverseStage({
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center px-5 sm:px-8 pt-24 pb-32 pointer-events-none">
+    <section className="relative min-h-[100dvh] flex items-center px-5 sm:px-8 pt-24 pb-24 sm:pb-16 pointer-events-none">
       <div
-        className="max-w-[1260px] w-full mx-auto space-y-9 pointer-events-auto"
+        className="relative max-w-[1220px] w-full mx-auto space-y-9 pointer-events-auto"
         data-interactive-ui
       >
+        <div
+          aria-hidden="true"
+          className="hidden lg:block dot-matrix-pattern absolute -top-5 -right-7 w-28 h-24 opacity-60 pointer-events-none"
+        />
+
         {/* Editorial Workspace Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -71,7 +76,7 @@ export function SkillsUniverseStage({
         {/* 6 Independent Expandable Rectangular Panels */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"
+          className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"
         >
           {SKILL_PANELS.map((panel, idx) => {
             const Icon = ICON_MAP[panel.icon];

@@ -3,8 +3,8 @@ export type SectionId =
   | 'about'
   | 'skills'
   | 'experience'
-  | 'education'
   | 'projects'
+  | 'certificates'
   | 'contact';
 
 export interface NavItem {
@@ -60,10 +60,13 @@ export interface EducationRecord {
 
 export interface CertificationRecord {
   id: string;
+  index: string;
+  icon: 'code' | 'cloud' | 'brain';
   title: string;
   issuer: string;
   domain: string;
   summary: string;
+  focusAreas: string[];
 }
 
 export interface ProjectItem {
@@ -84,8 +87,8 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', index: '02' },
   { id: 'skills', label: 'Skills', index: '03' },
   { id: 'experience', label: 'Experience', index: '04' },
-  { id: 'education', label: 'Education', index: '05' },
-  { id: 'projects', label: 'Projects', index: '06' },
+  { id: 'projects', label: 'Projects', index: '05' },
+  { id: 'certificates', label: 'Certificates', index: '06' },
   { id: 'contact', label: 'Contact', index: '07' },
 ];
 
@@ -345,27 +348,36 @@ export const EDUCATION_RECORDS: EducationRecord[] = [
 export const CERTIFICATION_RECORDS: CertificationRecord[] = [
   {
     id: 'java-full-stack',
+    index: '01',
+    icon: 'code',
     title: 'Java Full Stack Development',
     issuer: 'Technical Certification',
     domain: 'Java & Full Stack',
     summary:
       'Java programming, OOP design, backend services, relational databases, and full-stack web engineering.',
+    focusAreas: ['Java & OOP', 'Backend Services', 'Relational Databases'],
   },
   {
     id: 'aws-cert',
+    index: '02',
+    icon: 'cloud',
     title: 'AWS Certification & Cloud Credential',
     issuer: 'Amazon Web Services',
     domain: 'Cloud Infrastructure',
     summary:
       'Core AWS services, foundational cloud architecture, security concepts, and deployment readiness.',
+    focusAreas: ['AWS Core Services', 'Cloud Architecture', 'Security Foundations'],
   },
   {
     id: 'aiml-backend',
+    index: '03',
+    icon: 'brain',
     title: 'AI/ML & Backend Development Training',
     issuer: 'Specialized Program',
     domain: 'Backend & AI/ML',
     summary:
       'Hands-on Python backend API workflows, database integration, and applied machine learning.',
+    focusAreas: ['Python & FastAPI', 'Database Integration', 'Applied Machine Learning'],
   },
 ];
 

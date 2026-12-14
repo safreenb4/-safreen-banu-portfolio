@@ -34,16 +34,20 @@ export function ProjectsGalleryStage() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col justify-center px-5 sm:px-8 pt-24 pb-28 pointer-events-none overflow-hidden">
+    <section className="relative min-h-[100dvh] flex flex-col justify-center px-5 sm:px-8 pt-24 pb-24 sm:pb-16 pointer-events-none overflow-hidden">
       <div
-        className="max-w-[1260px] w-full mx-auto space-y-8 pointer-events-auto"
+        className="relative max-w-[1220px] w-full mx-auto space-y-8 pointer-events-auto"
         data-interactive-ui
       >
+        <div
+          aria-hidden="true"
+          className="hidden lg:block dot-matrix-pattern absolute -top-6 -left-6 w-28 h-24 opacity-55 pointer-events-none"
+        />
         {/* Header + Gallery Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="text-xs font-mono text-blue-400">
-              05 · 3D Product Gallery
+              05 · Selected Work
             </p>
             <SplitText
               as="h2"

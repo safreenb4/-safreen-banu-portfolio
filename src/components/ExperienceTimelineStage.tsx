@@ -34,11 +34,15 @@ export function ExperienceTimelineStage({
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col justify-center px-5 sm:px-8 pt-24 pb-28 pointer-events-none">
+    <section className="relative min-h-[100dvh] flex flex-col justify-center px-5 sm:px-8 pt-24 pb-24 sm:pb-16 pointer-events-none">
       <div
-        className="max-w-[1220px] w-full mx-auto space-y-10 pointer-events-auto"
+        className="relative max-w-[1220px] w-full mx-auto space-y-10 pointer-events-auto"
         data-interactive-ui
       >
+        <div
+          aria-hidden="true"
+          className="hidden lg:block dot-matrix-pattern absolute -bottom-8 -left-6 w-28 h-24 opacity-55 pointer-events-none"
+        />
         {/* Focused Career Role Banner */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 border-b border-slate-800/80">
           <div className="space-y-2">
